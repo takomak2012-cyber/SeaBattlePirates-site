@@ -1,0 +1,348 @@
+/* «Морской бой: Пираты» — страница и стартовые экраны. */
+@font-face {
+    font-family: 'Lora';
+    src: url('../assets/fonts/lora.ttf') format('truetype');
+    font-weight: 400 700;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Playfair Display';
+    src: url('../assets/fonts/playfair.ttf') format('truetype');
+    font-weight: 700 900;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Nunito';
+    src: url('../assets/fonts/nunito.ttf') format('truetype');
+    font-weight: 400 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --gold: #e8b44a;
+    --gold-2: #ffd36a;
+    --ink: #1b1208;
+    --paper: #f6ecda;
+    --wood-1: #3a2a18;
+    --wood-2: #241708;
+    --sea: #0a6bb5;
+    --font: 'Nunito', 'Lora', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: #06121f;
+    color: var(--paper);
+    font-family: var(--font);
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
+body {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+#stage {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(ellipse at 50% 20%, #123a5c 0%, #081a2c 55%, #030b14 100%);
+}
+
+#game {
+    display: block;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+}
+
+/* ---------- загрузка ---------- */
+#loading {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    background:
+        radial-gradient(ellipse at 50% 30%, #164a72 0%, #081a2c 60%, #030b14 100%);
+    transition: opacity .35s ease, visibility .35s ease;
+}
+#loading.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.loading-logo { text-align: center; padding: 1rem; }
+.loading-title {
+    font: 800 clamp(1.6rem, 7vw, 3rem)/1 'Playfair Display', Georgia, serif;
+    letter-spacing: .06em;
+    color: #fff;
+    text-shadow: 0 .18rem 0 #0a2a44, 0 .35rem 1.2rem rgba(0,0,0,.55);
+}
+.loading-sub {
+    margin-top: .2rem;
+    font: 900 clamp(2.4rem, 12vw, 5rem)/1 'Playfair Display', Georgia, serif;
+    letter-spacing: .12em;
+    color: var(--gold-2);
+    text-shadow: 0 .2rem 0 #5a2a00, 0 .5rem 1.4rem rgba(0,0,0,.55);
+}
+.loading-spinner {
+    width: 2.6rem;
+    height: 2.6rem;
+    margin: 1.6rem auto .8rem;
+    border-radius: 50%;
+    border: .3rem solid rgba(255,255,255,.18);
+    border-top-color: var(--gold-2);
+    animation: spin 1s linear infinite;
+}
+#loading-text { font-size: 1rem; opacity: .8; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.noscript {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: grid;
+    place-items: center;
+    padding: 2rem;
+    text-align: center;
+    background: #081522;
+    font-size: 1.2rem;
+}
+
+/* ---------- общие оверлеи ---------- */
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    place-items: center;
+    padding:
+        max(1rem, env(safe-area-inset-top))
+        max(1rem, env(safe-area-inset-right))
+        max(1rem, env(safe-area-inset-bottom))
+        max(1rem, env(safe-area-inset-left));
+    overflow: hidden;
+}
+.overlay.active { display: grid; }
+
+.panel.modal {
+    position: relative;
+    width: min(34rem, 94vw);
+    max-height: calc(100dvh - 1.2rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1.5rem 1.35rem 1.3rem;
+    border: .14rem solid var(--gold);
+    border-radius: 1.3rem;
+    background:
+        linear-gradient(180deg, rgba(58,42,24,.98), rgba(28,18,8,.99));
+    box-shadow:
+        0 .1rem 0 rgba(255,255,255,.18) inset,
+        0 -.5rem 1.6rem rgba(0,0,0,.45) inset,
+        0 1.2rem 3rem rgba(0,0,0,.6);
+    color: var(--paper);
+    text-align: center;
+}
+
+.ribbon {
+    margin: -.2rem 0 1rem;
+    font: 800 clamp(1.35rem, 5.4vw, 2rem)/1.15 'Playfair Display', Georgia, serif;
+    letter-spacing: .02em;
+    color: var(--gold-2);
+    text-shadow: 0 .12rem 0 #5a2a00;
+}
+.ribbon span { display: inline-block; }
+
+.pkbgate {
+    background:
+        radial-gradient(ellipse at center, rgba(6,18,31,.66), rgba(2,6,11,.94));
+    -webkit-backdrop-filter: blur(5px);
+    backdrop-filter: blur(5px);
+}
+
+.pkbgate-lead {
+    margin: .2rem 0 1rem;
+    font-size: clamp(1rem, 3.8vw, 1.18rem);
+    line-height: 1.45;
+}
+
+.pkbgate-list {
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .55rem;
+    align-items: center;
+    font-size: clamp(.98rem, 3.6vw, 1.1rem);
+}
+.pkbgate-list li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem;
+    flex-wrap: wrap;
+}
+
+.pkbgate-age {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 3.2rem;
+    min-height: 1.9rem;
+    padding: .1rem .55rem;
+    border-radius: .6rem;
+    background: linear-gradient(180deg, #4a2a86, #2a1554);
+    border: .13rem solid var(--gold-2);
+    font: 900 1.05rem var(--font);
+    color: var(--gold-2);
+}
+.pkbgate-icon { background: linear-gradient(180deg,#2f6d9e,#163b5c); }
+
+.pkbgate-legal {
+    margin: 0 0 1.1rem;
+    font-size: clamp(.86rem, 3.2vw, .98rem);
+    line-height: 1.42;
+    opacity: .82;
+}
+
+.pkbgate-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .55rem;
+    justify-content: center;
+}
+
+.modal-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: .7rem;
+}
+
+/* ---------- кнопки ---------- */
+.btn {
+    appearance: none;
+    border: .14rem solid #120c05;
+    border-radius: .85rem;
+    min-height: 46px;
+    padding: .6rem 1.1rem;
+    font: 800 1.02rem/1.1 var(--font);
+    letter-spacing: .02em;
+    color: #fff;
+    text-shadow: 0 .08rem .1rem rgba(0,0,0,.5);
+    cursor: pointer;
+    touch-action: manipulation;
+}
+.btn:active { transform: translateY(1px); }
+.btn-gold {
+    background: linear-gradient(180deg, #ffd76a, #e8a21e 55%, #b97400);
+    border-color: #5a2a00;
+    color: #3a1e00;
+    text-shadow: 0 .1rem 0 rgba(255,255,255,.34);
+}
+.btn-teal {
+    background: linear-gradient(180deg, #4aa3c8, #2f6d9e 55%, #1d4f8f);
+}
+.btn-dark {
+    background: linear-gradient(180deg, #4a3520, #2a1b10 55%, #1a1008);
+    border-color: var(--gold);
+}
+.btn-lg { min-height: 56px; font-size: 1.18rem; }
+.btn-sm { min-height: 42px; padding: .45rem .8rem; font-size: .9rem; }
+
+/* ---------- документ политики ---------- */
+.pkb-doc {
+    z-index: 200;
+    background: rgba(3, 8, 14, .97);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+.pkb-doc .modal {
+    width: min(46rem, 95vw);
+    max-height: calc(100dvh - 1rem);
+    display: flex;
+    flex-direction: column;
+    gap: .65rem;
+    padding: 2.6rem 1.2rem 1rem;
+    text-align: left;
+}
+.pkb-doc-body {
+    min-height: 0;
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    -webkit-user-select: text;
+    user-select: text;
+    font-size: clamp(.92rem, 3.4vw, 1rem);
+    line-height: 1.45;
+    padding-right: .3rem;
+}
+.pkb-doc-body h1 {
+    margin: 0 0 .6rem;
+    font: 800 clamp(1.2rem, 4.6vw, 1.5rem)/1.2 'Playfair Display', Georgia, serif;
+    color: var(--gold-2);
+}
+.pkb-doc-body h2 {
+    margin: 1.05rem 0 .35rem;
+    font: 800 1.06rem/1.25 var(--font);
+    color: var(--gold-2);
+}
+.pkb-doc-body p { margin: .4rem 0; }
+.pkb-doc-body ul { margin: .35rem 0; padding-left: 1.2rem; }
+.pkb-doc-body .lead { opacity: .8; font-size: .96em; }
+.pkb-doc-body a { color: #7fd0ff; }
+.pkb-doc-body code {
+    font-family: ui-monospace, monospace;
+    font-size: .92em;
+    background: rgba(255,255,255,.08);
+    padding: 0 .25rem;
+    border-radius: .25rem;
+}
+.pkb-doc-body table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .92rem;
+    margin: .45rem 0;
+}
+.pkb-doc-body td, .pkb-doc-body th {
+    border: 1px solid rgba(255,255,255,.22);
+    padding: .3rem .35rem;
+    vertical-align: top;
+    text-align: left;
+}
+.pkb-doc-body th { background: rgba(255,255,255,.07); }
+.pkb-doc-close {
+    position: absolute;
+    top: .4rem;
+    right: .5rem;
+    z-index: 2;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    border: .14rem solid var(--gold-2);
+    background: rgba(20,10,4,.92);
+    color: var(--gold-2);
+    font: 900 1.35rem/1 var(--font);
+    cursor: pointer;
+}
+.pkb-doc-ok { align-self: center; min-width: 9rem; }
+
+@media (max-height: 560px) {
+    .panel.modal { padding: 1rem .95rem .9rem; }
+    .ribbon { margin-bottom: .55rem; }
+    .pkbgate-lead { font-size: .98rem; line-height: 1.3; margin-bottom: .55rem; }
+    .pkbgate-list { font-size: 1rem; gap: .3rem; margin-bottom: .55rem; }
+    .pkbgate-legal { font-size: .86rem; line-height: 1.3; margin-bottom: .65rem; }
+    .btn-lg { min-height: 46px; }
+    .btn-sm { min-height: 38px; }
+}

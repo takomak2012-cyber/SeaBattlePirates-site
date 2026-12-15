@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#06121f">
+<meta name="description" content="Морской бой: Пираты — приключение на 20 островах. Расставь флот, победи капитанов и боссов, прокачай броню и пушки.">
+<title>Морской бой: Пираты</title>
+<link rel="icon" href="icon-512x512.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-512x512.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+    <canvas id="game" aria-label="Игровое поле «Морской бой: Пираты»" role="img"></canvas>
+</div>
+
+<div id="loading" role="status" aria-live="polite">
+    <div class="loading-logo">
+        <div class="loading-title">МОРСКОЙ БОЙ</div>
+        <div class="loading-sub">ПИРАТЫ</div>
+        <div class="loading-spinner" aria-hidden="true"></div>
+        <div id="loading-text">Загрузка…</div>
+    </div>
+</div>
+
+<noscript><div class="noscript">Для игры нужен JavaScript.</div></noscript>
+
+<script src="js/model.js"></script>
+<script src="js/sfx.js"></script>
+<script src="js/art.js"></script>
+<script src="js/pkb.js"></script>
+<script src="js/privacytext.js"></script>
+<script src="js/game.js"></script>
+<script src="js/main.js"></script>
+<script src="js/pkbgate.js"></script>
+</body>
+</html>
